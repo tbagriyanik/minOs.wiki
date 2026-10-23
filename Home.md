@@ -1,4 +1,4 @@
-# 🐱 minOs Wiki - Sarman Edition (v1.7.0)
+# 🐱 minOs Wiki - Sarman Edition 
 
 **minOs (Sarman Edition)**, modern x86_64 mimarisinde bare-metal çalışan, bağımsız ve sıfırdan Rust (`no_std`) ile geliştirilmiş 64-bit bir grafiksel işletim sistemidir. Yalnızca **4 MB RAM** ile tam fonksiyonel bir pencere yöneticisi, zengin uygulama paketi, TCP/IP ağ yığını, USB donanım desteği ve dosya sistemleri sunar.
 
