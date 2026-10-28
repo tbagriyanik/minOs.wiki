@@ -1,6 +1,6 @@
 # 📦 Yerleşik Uygulamalar ve Araçlar
 
-minOs (Sarman Edition), tam teşekküllü bir masaüstü deneyimi sunan **14 yerleşik uygulama** ile birlikte gelir:
+minOs (Sarman Edition), tam teşekküllü bir masaüstü deneyimi sunan **15 yerleşik uygulama** ile birlikte gelir:
 
 ---
 
@@ -8,12 +8,14 @@ minOs (Sarman Edition), tam teşekküllü bir masaüstü deneyimi sunan **14 yer
 - **Sık Kullanılanlar / Yer İmleri Çubuğu:** Araç çubuğunun hemen altında yer alan tek tıkla gezinme şeridi.
   - ⭐ **`HttpForever`** (`http://httpforever.com/`): Saf HTTP/1.1 test sitesi.
   - 🐱 **`KediWiki`** (`minos://cats`): Yerel ansiklopedi.
+  - 🐧 **`Demo`** (`minos://demo`): HTML/CSS motoru örnek sayfası (metin, resim, video demoları: `minos://demo-img`, `minos://demo-video`).
   - 🌐 **`Ağ Durumu`** (`minos://net`): e1000 bağlantı durumu ve Gateway ARP/Ping tanılama.
   - 📜 **`Geçmiş`** (`minos://history`): Ziyaret edilen web sayfaları listesi ve silme.
   - ❓ **`Yardım`** (`minos://help`): Tarayıcı rehberi.
 - **Yer İmleri Sayfası (`minos://bookmarks`):** Tüm favorileri etiketleri ve açıklamalarıyla listeleyen özel sayfa.
 - **Protokol Desteği:** HTTP/1.1 (`Connection: close`, `Host`, `User-Agent: minOs/1.5`, `Transfer-Encoding: chunked`, 3xx Yönlendirme, Çerezler/Cookies).
-- **HTTPS & Güvenlik:** 443 portu üzerinden yerleşik **TLS 1.2** el sıkışması (RSA Anahtar Değişimi, AES-128-GCM şifreleme).
+- **İndirme:** İndirilen sayfalar `/root/Downloads/*.html` olarak kaydedilir; Dosya Yöneticisinde `.html` dosyasına çift tıklanınca sayfa tarayıcıda açılır.
+- **HTTPS & Güvenlik:** 443 portu üzerinden yerleşik **TLS 1.3** el sıkışması (ECDHE + HKDF, AES-128-GCM) ve aygıt üzerindeki kök CA deposuyla X.509 zincir doğrulama; TLS 1.2 yedek yol olarak desteklenir.
 - **HTML DOM & CSS Motoru:** Başlıklar (`h1-h3`), paragraflar, butonlar, bağlantılar (`<a href>`), listeler, metin hizalama ve CSS stilleri.
 
 ---

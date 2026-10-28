@@ -21,17 +21,17 @@ minos/
 │   │   ├── wifi.rs          # IEEE 802.11 Wi-Fi ve WPA2-PSK anahtar türetimi
 │   │   ├── e1000.rs         # Intel Gigabit Ethernet kart sürücüsü
 │   │   ├── netstack.rs      # ARP, IPv4, ICMP, UDP, TCP, DNS soket yığını
-│   │   ├── tls.rs           # TLS 1.2 istemcisi ve el sıkışma motoru
-│   │   ├── crypto/          # SHA256, HMAC, AES, GCM, RSA, X.509 ilkelleri
+│   │   ├── tls.rs           # TLS 1.3 / TLS 1.2 istemcisi ve el sıkışma motoru
+│   │   ├── crypto/          # SHA, HMAC, AES-GCM, ECC/ECDSA, RSA, X.509, kök CA deposu
 │   │   ├── hda.rs & audio.rs# Intel HDA ve PC Speaker ses alt sistemi
 │   │   └── ata.rs           # IDE/ATA disk okuyucu ve yazıcı
 │   ├── gui/                 # MinGUI pencere yöneticisi, font ve tema motoru
-│   ├── apps/                # 14 yerleşik masaüstü uygulaması
-│   ├── fs/                  # Sanal dosya sistemi (VFS, TarFS, FAT32, Ext2)
+│   ├── apps/                # 15 yerleşik masaüstü uygulaması
+│   ├── fs/                  # Sanal dosya sistemi (VFS, TarFS, FAT32, Ext4/exFAT, Ext2)
 │   ├── mm/                  # Fiziksel bellek (PMM) ve ELF yükleyici
 │   └── main.rs              # Çekirdek giriş noktası (_start) ve olay döngüsü
 ├── tests/                   # Host tarafında çalışan birim testleri (`test_host.ps1`)
-├── boot/                    # Limine önyükleyici yapılandırması (limine.cfg)
+├── boot/                    # Limine önyükleyici yapılandırması (limine.conf)
 ├── build_iso.ps1            # Hibrit bootable ISO oluşturucu betik
 ├── run.ps1                  # Derle + ISO oluştur + QEMU başlat betiği
 └── x86_64-minos.json        # Hedef mimari tanımlama dosyası
@@ -47,7 +47,7 @@ minOs, donanımdan bağımsız çalışan saf mantık bileşenlerini (kriptograf
 powershell -ExecutionPolicy Bypass -File .\test_host.ps1
 ```
 
-Bu komut, host üzerindeki `cargo test` ile 24 adet kapsamlı birim testini saniyeler içinde çalıştırıp doğrular.
+Bu komut, host üzerindeki `cargo test` ile 190 adet kapsamlı birim testini saniyeler içinde çalıştırıp doğrular.
 
 ---
 

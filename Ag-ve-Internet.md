@@ -10,7 +10,7 @@ minOs, donanım seviyesinden uygulama katmanına kadar tamamen sıfırdan Rust (
 +-------------------------------------------------------------+
 |    Uygulama Katmanı: Web Tarayıcısı, curl, ping, dns        |
 +-------------------------------------------------------------+
-|    Güvenlik: TLS 1.2 (RSA-AES-128-GCM-SHA256, PRF, X.509)  |
+|  Güvenlik: TLS 1.3 / TLS 1.2 (ECDHE+HKDF, X.509, RFC 8446)  |
 +-------------------------------------------------------------+
 |    Soket API: TCP Durum Makinesi, UDP Soketleri, DNS Çözüm. |
 +-------------------------------------------------------------+
@@ -53,18 +53,22 @@ minOs, donanım seviyesinden uygulama katmanına kadar tamamen sıfırdan Rust (
 ### 7. HTTP/1.1 İstemcisi
 - `GET` ve `POST` metodları.
 - `Host:`, `User-Agent: minOs/1.5`, `Connection: close`, `Content-Length:` başlıkları.
+- **İndirme Desteği:** İndirilen sayfalar `/root/Downloads/*.html` olarak kaydedilir; Dosya Yöneticisinde çift tıklanarak tarayıcıda yeniden açılabilir.
+- **Demo Sayfaları:** `minos://demo`, `minos://demo-img` ve `minos://demo-video` yerleşik örnek sayfaları.
 - **Parçalı Gönderim Çözümleme:** `Transfer-Encoding: chunked` yanıtlarını yerinde çözerek temiz içeriğe dönüştürme.
 - **HTTP 3xx Yönlendirme:** 301, 302, 303, 307, 308 durum kodları ve `Location:` başlığı takibi.
 - **Çerez Yönetimi:** `Set-Cookie:` başlıklarının saklanması ve sonraki isteklerde `Cookie:` olarak gönderilmesi.
 
-### 8. TLS 1.2 (HTTPS Şifreleme)
-- Kripto ilkelleri (`src/drivers/crypto/`): SHA-256, HMAC-SHA256, AES-128-GCM, RSA + PKCS#1 v1.5.
-- TLS 1.2 El Sıkışması:
-  1. `ClientHello` (SNI sunucu adı uzantısıyla)
-  2. `ServerHello` + `Certificate` (X.509 ayrıştırma) + `ServerHelloDone`
-  3. `ClientKeyExchange` (RSA ile şifrelenmiş pre-master secret)
-  4. `ChangeCipherSpec` + `Finished` (doğrulama)
-  5. Şifreli `Application Data` (AES-128-GCM ile şifreleme/çözme).
+### 8. TLS 1.3 / TLS 1.2 (HTTPS Şifreleme)
+- Kripto ilkelleri (`src/drivers/crypto/`): SHA-256/384/512, HMAC-SHA256, AES-128-GCM, ECC/ECDSA, RSA + PKCS#1 v1.5, X.509 ve kök CA deposu (`src/drivers/crypto/roots/`).
+- **TLS 1.3 (RFC 8446) El Sıkışması:**
+  1. `ClientHello` (SNI, `supported_versions` ve `key_share` uzantılarıyla)
+  2. `ServerHello` + `EncryptedExtensions` + `Certificate` + `CertificateVerify` + `Finished`
+  3. `ECDHE` (secp256r1) anahtar paylaşımı ve HKDF anahtar planı (`handshake` / `application` traffic secret'ları)
+  4. Kayıt katmanı `TLS_AES_128_GCM_SHA256` (0x1301); AAD RFC 8446 §5.2 uyarınca 5 bayt
+  5. `Finished` doğrulaması (§4.4.4) sonrası şifreli `Application Data`; `close_notify` (§6.1) zarif kapanış olarak işlenir.
+- **TLS 1.2 (yedek yol):** RSA anahtar değişimi, `TLS_RSA_WITH_AES_128_GCM_SHA256` (0x009C), `ChangeCipherSpec` + `Finished`.
+- **Sertifika Doğrulama:** X.509 zincir doğrulama (RFC 5280), cihaz üzerindeki kök CA deposuyla güven zinciri, CRL/OCSP iptal kontrolü.
 
 ---
 

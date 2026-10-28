@@ -6,7 +6,19 @@ Bu sayfa, minOs'un başlangıcından günümüze kadarki sürüm notlarını ve 
 
 ## 📌 Sürüm Notları
 
-### 🐱 v1.7.0 (Ekim 2026 - Mevcut Sürüm)
+### 🐱 v2.1.0 (Ekim 2026 - Mevcut Sürüm)
+- **🔐 TLS 1.3 HTTPS El Sıkışması Tamamlandı:** Tarayıcının `https://` bağlantıları TLS 1.3 el sıkışmasını uçtan uca tamamlayıp şifreli HTTP yanıtını işleyebilir. RFC 8446'ya uygun üç kritik düzeltme yapıldı:
+  - **AAD uzunluğu (§5.2):** Şifreli kayıtların Ek Kimlik Doğrulama Verisi tam olarak 5 bayt olarak hesaplanır.
+  - **Finished anahtar türetimi (§4.4.4):** `finished_key`, `server/client_hs_traffic_secret` üzerinden doğrudan türetilir.
+  - **`close_notify` zarif kapanış (§6.1):** Alert 0 artık fatal hata değildir; `peer_closed` durumu ile aynı kayıttaki uygulama verisi korunur.
+- **🌐 Tarayıcı Sayfa İndirme ve HTML Entegrasyonu:** İndirilen sayfalar `/root/Downloads/*.html` olarak kaydedilir; Dosya Yöneticisinde `.html`/`.htm`/`.xhtml`/`.url` dosyalarına çift tıklanınca tarayıcıda açılır.
+- **🐾 Tarayıcı Demo Sayfaları:** `minos://demo`, `minos://demo-img` ve `minos://demo-video` çevrimdışı HTML/CSS/video örnek sayfaları.
+- **Genişletilmiş Kripto & Sertifika Güveni:** SHA-384/SHA-512 ve ECDSA (secp256r1) ilkelleri; X.509 zincir doğrulama (RFC 5280) ve Let's Encrypt ISRG Root X1/X2, Google Trust Services ve SSL.com kök CA deposu.
+- **Genişletilmiş Ağ Desteği:** Realtek RTL8168/8169/8125, Broadcom BCM57xx, Intel I219-V ve VMware VMXNET3 sürücüleri; IPv6 çift yığın ve ICMPv6 (`ping6`).
+- **Genişletilmiş Depolama & Donanım:** AHCI/SATA, NVMe, VirtIO-blk, SD/MMC; VirtIO-gpu, AMD Radeon ve NVIDIA GeForce 2D framebuffer desteği.
+- **190 host testi** ile tüm mantık bileşenleri doğrulanır.
+
+### 🐱 v1.7.0 (Ekim 2026)
 - **Gelişmiş Donanım Desteği:**
   - Yerel xHCI USB HID Boot Protocol klavye ve fare/tablet sürücüleri.
   - Laptop dokunmatik yüzeylerinde dokunarak tıklama (**Tap-to-Click**) jest motoru.
@@ -47,5 +59,5 @@ Bu sayfa, minOs'un başlangıcından günümüze kadarki sürüm notlarını ve 
 - [ ] **SATA AHCI Sürücüsü:** IDE PIO yerine modern SATA diskler için AHCI MMIO ve DMA aktarım desteği.
 - [ ] **NVMe SSD Desteği:** PCIe tabanlı yüksek hızlı depolama aygıtları için temel NVMe kuyruk motoru.
 - [ ] **I2C-HID Dokunmatik Yüzeyler:** Yeni nesil ultrabook'lardaki I2C veri yolu üzerinden bağlanan touchpad'ler.
-- [ ] **TLS 1.3 ve ECDHE:** Modern şifreleme süitleri (X25519, ChaCha20-Poly1305) entegrasyonu.
+- [ ] **TLS 1.3 ECDHE Genişletmesi:** X25519 anahtar değişimi ve ChaCha20-Poly1305 şifreleme süitlerinin eklenmesi.
 - [ ] **Ses Karıştırıcı (Audio Mixer):** Birden fazla uygulamanın eşzamanlı ses çalabilmesi için yazılımsal PCM mikseri.

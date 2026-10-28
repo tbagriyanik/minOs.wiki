@@ -8,7 +8,7 @@
 
 ```
 +-----------------------------------------------------------------+
-|                  14 Yerleşik Masaüstü Uygulaması                |
+|                  15 Yerleşik Masaüstü Uygulaması                |
 |  (Tarayıcı, Dosya Yöneticisi, Not Defteri, minPak, Terminal...) |
 +-----------------------------------------------------------------+
 |                    MinGUI Pencere Yöneticisi                    |
