@@ -1,6 +1,6 @@
 # 📦 Yerleşik Uygulamalar ve Araçlar
 
-minOs (Sarman Edition), tam teşekküllü bir masaüstü deneyimi sunan **15 yerleşik uygulama** ile birlikte gelir:
+minOs (Sarman Edition), tam teşekküllü bir masaüstü deneyimi sunan **17 yerleşik uygulama** ile birlikte gelir:
 
 ---
 
@@ -118,3 +118,23 @@ minOs (Sarman Edition), tam teşekküllü bir masaüstü deneyimi sunan **15 yer
 - 5 masaüstü teması (Sarman, Gece, Daylight, Matrix, Deniz).
 - Duvar kağıdı seçimi (Karbon doku, tema rengi, resimler).
 - Ses düzeyi, klavye düzeni (TR-Q / EN-US), yazı tipi yakınlaştırma ve kalıcı `settings.cfg` kaydı.
+
+---
+
+## 🎛️ 15. Kontrol Paneli (Control Panel)
+- CPU, bellek, çekirdek sürümü, çözünürlük ve çalışma süresi gibi canlı sistem bilgileri.
+- Ağ, grafik, ses ve depolama sürücülerinin durum ve tanılama bilgileri.
+
+---
+
+## 🎲 16. Oyunlar (Games)
+- Tek pencerede dama, Mayın Tarlası, satranç ve 8-top bilardo.
+- Bilardoda gölgeli 3D toplar, nişan çizgisi, güç çubuğu ve basit AI.
+
+---
+
+## 🎯 17. FPS 3D Oyunu
+- Fareyle bakış, WASD hareket, düşmanlar, radar ve silah HUD'ı.
+- Sağlık, zırh ve cephane eşyaları toplanabilir; sağlık ve mermi göstergeleri oyun sırasında görünür.
+- Son bölüm tamamlanınca zafer, can sıfırlanınca yenilgi paneli ve puan gösterilir; sonuç ekranından yeniden başlanabilir.
+- Render bütçesi katmanlara bölünür; eksik karelerde duvar, düşman ve HUD çizimi korunur.

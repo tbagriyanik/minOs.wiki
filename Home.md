@@ -13,12 +13,13 @@ Bu wiki, minOs'un mimarisi, kurulum adımları, donanım uyumluluğu, masaüstü
 | ℹ️ **[Hakkında & Mimari](Hakkinda)** | minOs tasarım felsefesi, bellek modeli, çekirdek yapısı ve masaüstü kompozitörü. |
 | 🚀 **[Kurulum ve Çalıştırma](Kurulum-ve-Calistirma)** | QEMU emülatöründe çalıştırma, USB boot ortamı oluşturma ve diske kurulum. |
 | 💻 **[Desteklenen Donanımlar](Desteklenen-Donanimlar)** | xHCI USB klavye/fare, PS/2 dokunmatik yüzey (tap-to-click), UVC kamera, e1000 Ethernet, Wi-Fi ve HDA ses. |
-| 📦 **[Uygulamalar ve Araçlar](Uygulamalar)** | 15 yerleşik masaüstü uygulaması: Web Tarayıcısı, Not Defteri, Dosya Yöneticisi, Paket Yöneticisi vb. |
+| 📦 **[Uygulamalar ve Araçlar](Uygulamalar)** | 17 yerleşik masaüstü uygulaması: Web Tarayıcısı, Dosya Yöneticisi, Oyunlar, FPS 3D ve diğerleri. |
 | 🌐 **[Ağ ve İnternet](Ag-ve-Internet)** | TCP/IP yığını, DNS, HTTP/1.1, TLS 1.3 (HTTPS), soket API ve curl indirme aracı. |
 | 💾 **[Dosya Sistemleri](Dosya-Sistemleri)** | VFS mimarisi, FAT32 okuma/yazma, Ext4/exFAT, Ext2 desteği, disk biçimlendirme ve ISO9660. |
 | ⌨️ **[Kullanıcı Rehberi](Kullanici-Rehberi)** | Masaüstü kısayolları, pencereleri yönetme, temalar ve MinShell komut referansı. |
 | 🛠️ **[Geliştirici Rehberi](Gelistirici-Rehberi)** | Kaynak koddan derleme, testleri çalıştırma (`test_host.ps1`) ve ISO üretimi. |
-| 🗺️ **[Sürüm Geçmişi ve Yol Haritası](Surum-Gecmisi)** | Sürüm notları (v1.0'dan v2.1'e) ve gelecek faz planları. |
+| 🗺️ **[Sürüm Geçmişi ve Yol Haritası](Surum-Gecmisi)** | v1.0'dan güncel v2.7.0'a sürüm notları ve gelecek planları. |
+| ✨ **[v2.7.0 Yenilikleri](Yenilikler-v2.7.0)** | FPS oyunu, 8-top bilardo, Şehir Sürüş, tarayıcı olayları ve doğrulama durumu. |
 
 ---
 
@@ -39,13 +40,19 @@ Bu wiki, minOs'un mimarisi, kurulum adımları, donanım uyumluluğu, masaüstü
    - Çoklu pencereleme, pencereleri kenara/tepeye yaslama (Snap), `Alt+Tab` pencere geçişi.
    - 5 farklı masaüstü teması, gece ışığı modu, Türkçe/İngilizce dil seçeneği.
 
-4. **15 Yerleşik Masaüstü Uygulaması:**
+4. **17 Yerleşik Masaüstü Uygulaması:**
    - **Web Tarayıcısı:** Sık kullanılanlar (Bookmarks) çubuğu, `http://httpforever.com/` testi, HTML/DOM ayrıştırıcı, çerezler, yönlendirmeler ve TLS 1.3 HTTPS desteği.
    - **Dosya Yöneticisi:** Sürükle-bırak (Drag & Drop), çoklu dosya seçimi, kopyalama, kesme ve bağlama noktaları.
    - **Not Defteri:** Geri al/İleri al (`Ctrl+Z`/`Ctrl+Y`), metin seçimi, arama ve UTF-8 Türkçe desteği.
    - **Paket Yöneticisi (`minPak`):** Depodan paket arama, yerel/ağ üzerinden paket kurma.
    - **Terminal (MinShell):** Sekme tamamlama (`Tab`), komut geçmişi, dosya işlemleri ve ağ araçları (`ping`, `curl`, `dns`).
-   - Ve Hesap Makinesi, Çizim Tahtası, Resim Gösterici, Müzik Çalar, Video Oynatıcı, 3D Gösterici, Görev Yöneticisi, Sistem Ayarları, Kurulum Sihirbazı!
+   - Ayrıca Oyunlar (dama, mayın tarlası, satranç ve 8-top bilardo), FPS 3D, Kontrol Paneli, Hesap Makinesi, Çizim Tahtası, Resim Gösterici, Müzik Çalar, Video Oynatıcı, 3D Gösterici, Görev Yöneticisi, Sistem Ayarları ve Kurulum Sihirbazı.
+
+## 📊 Güncel doğrulama
+
+- Host testleri: **575 geçti / 0 başarısız**.
+- Rust kaynak toplamı: **214.823 fiziksel satır** (`target/` hariç).
+- `cargo clippy -- -D warnings` uyarısız tamamlanır.
 
 ---
 

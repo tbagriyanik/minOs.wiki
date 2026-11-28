@@ -26,7 +26,7 @@ minos/
 │   │   ├── hda.rs & audio.rs# Intel HDA ve PC Speaker ses alt sistemi
 │   │   └── ata.rs           # IDE/ATA disk okuyucu ve yazıcı
 │   ├── gui/                 # MinGUI pencere yöneticisi, font ve tema motoru
-│   ├── apps/                # 15 yerleşik masaüstü uygulaması
+│   ├── apps/                # 17 yerleşik masaüstü uygulaması
 │   ├── fs/                  # Sanal dosya sistemi (VFS, TarFS, FAT32, Ext4/exFAT, Ext2)
 │   ├── mm/                  # Fiziksel bellek (PMM) ve ELF yükleyici
 │   └── main.rs              # Çekirdek giriş noktası (_start) ve olay döngüsü
@@ -47,7 +47,14 @@ minOs, donanımdan bağımsız çalışan saf mantık bileşenlerini (kriptograf
 powershell -ExecutionPolicy Bypass -File .\test_host.ps1
 ```
 
-Bu komut, host üzerindeki `cargo test` ile 190 adet kapsamlı birim testini saniyeler içinde çalıştırıp doğrular.
+Bu komut, host üzerindeki `cargo test` ile **575 kapsamlı birim testini** çalıştırıp doğrular (son doğrulama: 575 geçti, 0 başarısız).
+
+Kod biçimini ve Clippy uyarılarını denetlemek için:
+
+```powershell
+cargo fmt -- --check
+cargo clippy -- -D warnings
+```
 
 ---
 

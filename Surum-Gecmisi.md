@@ -6,7 +6,14 @@ Bu sayfa, minOs'un başlangıcından günümüze kadarki sürüm notlarını ve 
 
 ## 📌 Sürüm Notları
 
-### 🐱 v2.1.0 (Ekim 2026 - Mevcut Sürüm)
+### 🐱 v2.7.0 (Kasım 2026 - Güncel)
+- **FPS oyunu:** Yenilenmiş başlangıç/sonuç paneli, can-cephane HUD'ı, sağlık/zırh/cephane toplayıcıları ve zafer/yenilgi akışı; sonuç ekranı puan gösterir ve yeniden başlatır.
+- **Oyunlar:** Dama, Mayın Tarlası ve satranca 8-top bilardo eklendi; gölgeli 3D top çizimi, nişan çizgisi, güç çubuğu ve basit AI.
+- **Şehir Sürüş:** 72×72 şehir haritası, geri kamera, iyileştirilmiş sürüş kontrolleri ve derinlik testli ağaçlar.
+- **Web Tarayıcısı:** Temel fare/dokunma DOM olayları, olay verileri ve olay dinleyicilerini kaldırma desteği.
+- **Doğrulama:** 575 host testi geçti; `cargo clippy -- -D warnings` uyarısız.
+
+### 🐱 v2.1.0 (Ekim 2026)
 - **🔐 TLS 1.3 HTTPS El Sıkışması Tamamlandı:** Tarayıcının `https://` bağlantıları TLS 1.3 el sıkışmasını uçtan uca tamamlayıp şifreli HTTP yanıtını işleyebilir. RFC 8446'ya uygun üç kritik düzeltme yapıldı:
   - **AAD uzunluğu (§5.2):** Şifreli kayıtların Ek Kimlik Doğrulama Verisi tam olarak 5 bayt olarak hesaplanır.
   - **Finished anahtar türetimi (§4.4.4):** `finished_key`, `server/client_hs_traffic_secret` üzerinden doğrudan türetilir.
@@ -16,7 +23,7 @@ Bu sayfa, minOs'un başlangıcından günümüze kadarki sürüm notlarını ve 
 - **Genişletilmiş Kripto & Sertifika Güveni:** SHA-384/SHA-512 ve ECDSA (secp256r1) ilkelleri; X.509 zincir doğrulama (RFC 5280) ve Let's Encrypt ISRG Root X1/X2, Google Trust Services ve SSL.com kök CA deposu.
 - **Genişletilmiş Ağ Desteği:** Realtek RTL8168/8169/8125, Broadcom BCM57xx, Intel I219-V ve VMware VMXNET3 sürücüleri; IPv6 çift yığın ve ICMPv6 (`ping6`).
 - **Genişletilmiş Depolama & Donanım:** AHCI/SATA, NVMe, VirtIO-blk, SD/MMC; VirtIO-gpu, AMD Radeon ve NVIDIA GeForce 2D framebuffer desteği.
-- **190 host testi** ile tüm mantık bileşenleri doğrulanır.
+- **575 host testi** ile tüm mantık bileşenleri doğrulanır (son doğrulamada 575 geçti / 0 hata).
 
 ### 🐱 v1.7.0 (Ekim 2026)
 - **Gelişmiş Donanım Desteği:**
